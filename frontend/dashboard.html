@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTraffic - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon">🚦</div>
+                <span class="logo-text">SmartTraffic</span>
+            </div>
+            <div class="nav-links">
+                <a href="home.html" class="nav-link">Home</a>
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">SIMULATION</h3>
+                <div class="sidebar-controls">
+                    <div class="control-group">
+                        <label for="simTime">Duration (seconds)</label>
+                        <input type="number" id="simTime" value="300" min="60" max="600" class="sidebar-input">
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">ACTIONS</h3>
+                <div class="sidebar-buttons">
+                    <button id="startStatic" class="sidebar-btn static-btn">
+                        <span class="btn-icon">⏸️</span>
+                        <span>Static</span>
+                    </button>
+                    <button id="startDynamic" class="sidebar-btn dynamic-btn">
+                        <span class="btn-icon">▶️</span>
+                        <span>Dynamic</span>
+                    </button>
+                    <button id="compareBtn" class="sidebar-btn compare-btn" disabled>
+                        <span class="btn-icon">📊</span>
+                        <span>Compare</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <h1 class="dashboard-title">TRAFFIC MANAGEMENT DASHBOARD</h1>
+                <div class="header-filters">
+                    <select class="filter-select">
+                        <option>All Signals</option>
+                        <option>Signal 1</option>
+                        <option>Signal 2</option>
+                        <option>Signal 3</option>
+                        <option>Signal 4</option>
+                    </select>
+                </div>
+            </header>
+
+            <!-- Status Cards -->
+            <div class="status-grid">
+                <div id="staticStatus" class="status-card">
+                    <div class="status-header">
+                        <h3>STATIC SIMULATION</h3>
+                        <span class="status-badge static-badge">STATIC</span>
+                    </div>
+                    <div class="status-content">
+                        <p id="staticStatusText" class="status-text">Not Started</p>
+                        <div class="progress-bar">
+                            <div id="staticProgress" class="progress-fill static-fill"></div>
+                        </div>
+                        <div class="status-time" id="staticTime">--:--</div>
+                    </div>
+                </div>
+                <div id="dynamicStatus" class="status-card">
+                    <div class="status-header">
+                        <h3>DYNAMIC SIMULATION</h3>
+                        <span class="status-badge dynamic-badge">DYNAMIC</span>
+                    </div>
+                    <div class="status-content">
+                        <p id="dynamicStatusText" class="status-text">Not Started</p>
+                        <div class="progress-bar">
+                            <div id="dynamicProgress" class="progress-fill dynamic-fill"></div>
+                        </div>
+                        <div class="status-time" id="dynamicTime">--:--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPIs Grid -->
+            <div class="kpis-section">
+                <h2 class="section-title">KEY PERFORMANCE INDICATORS</h2>
+                <div class="kpis-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>TOTAL VEHICLES</h3>
+                            <span class="kpi-icon">🚗</span>
+                        </div>
+                        <div class="kpi-values">
+                            <div class="kpi-value">
+                                <span class="kpi-label">Static</span>
+                                <span id="staticVehicles" class="kpi-number">-</span>
+                            </div>
+                            <div class="kpi-divider">vs</div>
+                            <div class="kpi-value">
+                                <span class="kpi-label">Dynamic</span>
+                                <span id="dynamicVehicles" class="kpi-number">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>AVG WAITING TIME</h3>
+                            <span class="kpi-icon">⏱️</span>
+                        </div>
+                        <div class="kpi-values">
+                            <div class="kpi-value">
+                                <span class="kpi-label">Static</span>
+                                <span id="staticWaitTime" class="kpi-number">-</span>
+                            </div>
+                            <div class="kpi-divider">vs</div>
+                            <div class="kpi-value">
+                                <span class="kpi-label">Dynamic</span>
+                                <span id="dynamicWaitTime" class="kpi-number">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>THROUGHPUT</h3>
+                            <span class="kpi-icon">📈</span>
+                        </div>
+                        <div class="kpi-values">
+                            <div class="kpi-value">
+                                <span class="kpi-label">Static</span>
+                                <span id="staticThroughput" class="kpi-number">-</span>
+                            </div>
+                            <div class="kpi-divider">vs</div>
+                            <div class="kpi-value">
+                                <span class="kpi-label">Dynamic</span>
+                                <span id="dynamicThroughput" class="kpi-number">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-header">
+                            <h3>MAX QUEUE</h3>
+                            <span class="kpi-icon">🚦</span>
+                        </div>
+                        <div class="kpi-values">
+                            <div class="kpi-value">
+                                <span class="kpi-label">Static</span>
+                                <span id="staticQueue" class="kpi-number">-</span>
+                            </div>
+                            <div class="kpi-divider">vs</div>
+                            <div class="kpi-value">
+                                <span class="kpi-label">Dynamic</span>
+                                <span id="dynamicQueue" class="kpi-number">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Section -->
+            <div class="comparison-section" id="comparisonSection" style="display: none;">
+                <h2 class="section-title">PERFORMANCE COMPARISON</h2>
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h3>Total Vehicles</h3>
+                        <div class="comparison-bar">
+                            <div class="bar-container">
+                                <div class="bar static-bar" id="staticVehiclesBar"></div>
+                                <div class="bar dynamic-bar" id="dynamicVehiclesBar"></div>
+                            </div>
+                            <p id="vehiclesImprovement" class="improvement-text"></p>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h3>Waiting Time</h3>
+                        <div class="comparison-bar">
+                            <div class="bar-container">
+                                <div class="bar static-bar" id="staticWaitBar"></div>
+                                <div class="bar dynamic-bar" id="dynamicWaitBar"></div>
+                            </div>
+                            <p id="waitImprovement" class="improvement-text"></p>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h3>Throughput</h3>
+                        <div class="comparison-bar">
+                            <div class="bar-container">
+                                <div class="bar static-bar" id="staticThroughputBar"></div>
+                                <div class="bar dynamic-bar" id="dynamicThroughputBar"></div>
+                            </div>
+                            <p id="throughputImprovement" class="improvement-text"></p>
+                        </div>
+                    </div>
+                    <div class="comparison-card">
+                        <h3>Queue Length</h3>
+                        <div class="comparison-bar">
+                            <div class="bar-container">
+                                <div class="bar static-bar" id="staticQueueBar"></div>
+                                <div class="bar dynamic-bar" id="dynamicQueueBar"></div>
+                            </div>
+                            <p id="queueImprovement" class="improvement-text"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-section">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>VEHICLE COUNT</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item static-legend">Static</span>
+                            <span class="legend-item dynamic-legend">Dynamic</span>
+                        </div>
+                    </div>
+                    <canvas id="vehiclesChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>QUEUE LENGTH</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item static-legend">Static</span>
+                            <span class="legend-item dynamic-legend">Dynamic</span>
+                        </div>
+                    </div>
+                    <canvas id="queueChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>GREEN TIME UTILIZATION</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item static-legend">Static</span>
+                            <span class="legend-item dynamic-legend">Dynamic</span>
+                        </div>
+                    </div>
+                    <canvas id="greenTimeChart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

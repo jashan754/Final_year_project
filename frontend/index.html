@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Management System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚦 Traffic Management System Dashboard</h1>
+            <p>Compare Static vs Dynamic Traffic Signal Control</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="simTime">Simulation Time (seconds):</label>
+                <input type="number" id="simTime" value="300" min="60" max="600">
+            </div>
+            <div class="button-group">
+                <button id="startStatic" class="btn btn-primary">Start Static Simulation</button>
+                <button id="startDynamic" class="btn btn-success">Start Dynamic Simulation</button>
+                <button id="compareBtn" class="btn btn-warning" disabled>Compare Results</button>
+            </div>
+        </div>
+
+        <div class="simulation-status">
+            <div id="staticStatus" class="status-card">
+                <h3>Static Simulation</h3>
+                <div class="status-content">
+                    <p id="staticStatusText">Not Started</p>
+                    <div class="progress-bar">
+                        <div id="staticProgress" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="dynamicStatus" class="status-card">
+                <h3>Dynamic Simulation</h3>
+                <div class="status-content">
+                    <p id="dynamicStatusText">Not Started</p>
+                    <div class="progress-bar">
+                        <div id="dynamicProgress" class="progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Total Vehicles Passed</h3>
+                <div class="metric-value">
+                    <span id="staticVehicles">-</span> vs <span id="dynamicVehicles">-</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Average Waiting Time (s)</h3>
+                <div class="metric-value">
+                    <span id="staticWaitTime">-</span> vs <span id="dynamicWaitTime">-</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Throughput (vehicles/s)</h3>
+                <div class="metric-value">
+                    <span id="staticThroughput">-</span> vs <span id="dynamicThroughput">-</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Max Queue Length</h3>
+                <div class="metric-value">
+                    <span id="staticQueue">-</span> vs <span id="dynamicQueue">-</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison-section" id="comparisonSection" style="display: none;">
+            <h2>📊 Performance Comparison</h2>
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <h3>Total Vehicles</h3>
+                    <div class="comparison-bar">
+                        <div class="bar-container">
+                            <div class="bar static-bar" id="staticVehiclesBar"></div>
+                            <div class="bar dynamic-bar" id="dynamicVehiclesBar"></div>
+                        </div>
+                        <p id="vehiclesImprovement" class="improvement-text"></p>
+                    </div>
+                </div>
+                <div class="comparison-card">
+                    <h3>Waiting Time Reduction</h3>
+                    <div class="comparison-bar">
+                        <div class="bar-container">
+                            <div class="bar static-bar" id="staticWaitBar"></div>
+                            <div class="bar dynamic-bar" id="dynamicWaitBar"></div>
+                        </div>
+                        <p id="waitImprovement" class="improvement-text"></p>
+                    </div>
+                </div>
+                <div class="comparison-card">
+                    <h3>Throughput Improvement</h3>
+                    <div class="comparison-bar">
+                        <div class="bar-container">
+                            <div class="bar static-bar" id="staticThroughputBar"></div>
+                            <div class="bar dynamic-bar" id="dynamicThroughputBar"></div>
+                        </div>
+                        <p id="throughputImprovement" class="improvement-text"></p>
+                    </div>
+                </div>
+                <div class="comparison-card">
+                    <h3>Queue Length Reduction</h3>
+                    <div class="comparison-bar">
+                        <div class="bar-container">
+                            <div class="bar static-bar" id="staticQueueBar"></div>
+                            <div class="bar dynamic-bar" id="dynamicQueueBar"></div>
+                        </div>
+                        <p id="queueImprovement" class="improvement-text"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>Real-time Vehicle Count</h3>
+                <canvas id="vehiclesChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Queue Length Over Time</h3>
+                <canvas id="queueChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Green Time Utilization</h3>
+                <canvas id="greenTimeChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
